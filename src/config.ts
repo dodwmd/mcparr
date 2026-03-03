@@ -8,7 +8,10 @@ export interface ArrAppConfig {
 
 export interface Config {
   sonarr?: ArrAppConfig;
-  // Future: radarr, lidarr, readarr, prowlarr
+  radarr?: ArrAppConfig;
+  lidarr?: ArrAppConfig;
+  readarr?: ArrAppConfig;
+  prowlarr?: ArrAppConfig;
 }
 
 function getAppConfig(prefix: string): ArrAppConfig | undefined {
@@ -30,7 +33,10 @@ export function loadConfig(): Config {
   const config: Config = {};
 
   config.sonarr = getAppConfig("SONARR");
-  // Future: config.radarr = getAppConfig("RADARR");
+  config.radarr = getAppConfig("RADARR");
+  config.lidarr = getAppConfig("LIDARR");
+  config.readarr = getAppConfig("READARR");
+  config.prowlarr = getAppConfig("PROWLARR");
 
   return config;
 }
@@ -38,5 +44,9 @@ export function loadConfig(): Config {
 export function getEnabledApps(config: Config): string[] {
   const apps: string[] = [];
   if (config.sonarr) apps.push("Sonarr");
+  if (config.radarr) apps.push("Radarr");
+  if (config.lidarr) apps.push("Lidarr");
+  if (config.readarr) apps.push("Readarr");
+  if (config.prowlarr) apps.push("Prowlarr");
   return apps;
 }
